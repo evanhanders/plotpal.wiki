@@ -37,7 +37,7 @@ Classes:
 # Table of Contents
 
 * [plotpal](#.plotpal)
-* [plotpal.profiles](#.plotpal.profiles)
+* [plotpal.profiles](plotpal.profiles)
   * [ProfileColormesh](#.plotpal.profiles.ProfileColormesh)
   * [AveragedProfile](#.plotpal.profiles.AveragedProfile)
   * [ProfilePlotter](#.plotpal.profiles.ProfilePlotter)
