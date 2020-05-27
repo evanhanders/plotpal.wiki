@@ -92,4 +92,4 @@ Classes:
     * [\_\_init\_\_](#.plotpal.pdfs.PdfPlotter.__init__)
     * [calculate\_pdfs](#.plotpal.pdfs.PdfPlotter.calculate_pdfs)
     * [plot\_pdfs](#.plotpal.pdfs.PdfPlotter.plot_pdfs)
-* [plotpal.generate\_documentation](#.plotpal.generate_documentation)
+
