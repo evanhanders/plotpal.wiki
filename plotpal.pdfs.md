@@ -44,7 +44,7 @@ __Arguments__
 ### calculate\_pdfs
 
 ```python
- | calculate_pdfs(pdf_list, bins=100, threeD=False, **kwargs)
+ | calculate_pdfs(pdf_list, bins=100, threeD=False, bases=['x', 'z'], **kwargs)
 ```
 
 Calculate probability distribution functions of the specified tasks.
@@ -55,6 +55,11 @@ __Arguments__
         The names of the tasks to create PDFs of
 - __bins (int, optional) __:
         The number of bins the PDF should have
+- __threeD (bool, optional) __:
+        If True, find PDF of a 3D volume
+- __bases (list, optional) __:
+        A list of strings of the bases over which the simulation information spans. 
+        Should have 2 elements if threeD is false, 3 elements if threeD is true.
 - __**kwargs __: additional keyword arguments for the self._get_interpolated_slices() function.
 
 <a name=".plotpal.pdfs.PdfPlotter.plot_pdfs"></a>

@@ -127,3 +127,60 @@ __Arguments__
 - __kwargs (dict) __: 
         Additional keyword arguments for FileReader()
 
+<a name=".plotpal.file_reader.SingleFiletypePlotter.set_read_fields"></a>
+### set\_read\_fields
+
+```python
+ | set_read_fields(bases, tasks)
+```
+
+Sets the values of current_bases and current_tasks attributes
+
+__Arguments__
+
+- __bases (list) __:
+        The names of the dedalus bases to grab from each file
+- __tasks (list) __:
+        The names of the dedalus tasks to grab from each file
+
+<a name=".plotpal.file_reader.SingleFiletypePlotter.files_remain"></a>
+### files\_remain
+
+```python
+ | files_remain(*args)
+```
+
+For use in looping over all Dedalus output files.
+
+__Usage__
+
+    while plotter.files_remain(['z',], ['T', 'w']):
+        data = plotter.read_next_file()
+
+__Arguments__
+
+- __args (tuple) __:
+        arguments to pass through to set_read_fields() function.
+
+__Returns__
+
+`boolean `:
+        True if there are more files to read, otherwise false.
+
+<a name=".plotpal.file_reader.SingleFiletypePlotter.read_next_file"></a>
+### read\_next\_file
+
+```python
+ | read_next_file()
+```
+
+A wrapper for the FileReader.read_file() function which reads the "next" file.
+
+Intended to be used in a while loop with the files_remain() function.
+
+__Returns__
+
+`tuple[bases, tasks, write_nums, sim_times] `:
+        Data on the tracked bases and tasks from the file.
+        Also returns the output write numbers and the simulation times.
+
