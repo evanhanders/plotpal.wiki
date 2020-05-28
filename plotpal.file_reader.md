@@ -2,7 +2,7 @@
 # plotpal.file\_reader
 
 <a name=".plotpal.file_reader.FileReader"></a>
-### FileReader
+## FileReader
 
 ```python
 class FileReader()
@@ -12,8 +12,8 @@ A general class for reading and interacting with Dedalus output data.
 
 __Public Methods__
 
-__init__()
-read_file()
+- __init__()
+- read_file()
 
 __Attributes__
 
@@ -33,7 +33,7 @@ __Attributes__
         List of strings of subdirectories in run_dir to consider files in
 
 <a name=".plotpal.file_reader.FileReader.__init__"></a>
-#### \_\_init\_\_
+### \_\_init\_\_
 
 ```python
  | __init__(run_dir, sub_dirs=['slices',], num_files=[None,], start_file=1, comm=MPI.COMM_WORLD, **kwargs)
@@ -57,7 +57,7 @@ __Arguments__
     Additional keyword arguments for the self._distribute_files() function.
 
 <a name=".plotpal.file_reader.FileReader.read_file"></a>
-#### read\_file
+### read\_file
 
 ```python
  | read_file(file_name, bases=[], tasks=[])
@@ -86,7 +86,7 @@ __Outputs __
     The simulation time of each write in the file
 
 <a name=".plotpal.file_reader.SingleFiletypePlotter"></a>
-### SingleFiletypePlotter
+## SingleFiletypePlotter
 
 ```python
 class SingleFiletypePlotter()
@@ -106,7 +106,7 @@ __Attributes__
         A file reader for interfacing with Dedalus files
 
 <a name=".plotpal.file_reader.SingleFiletypePlotter.__init__"></a>
-#### \_\_init\_\_
+### \_\_init\_\_
 
 ```python
  | __init__(root_dir, file_dir, fig_name, n_files=None, **kwargs)

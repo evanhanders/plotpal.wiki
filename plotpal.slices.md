@@ -2,7 +2,7 @@
 # plotpal.slices
 
 <a name=".plotpal.slices.Colormesh"></a>
-### Colormesh
+## Colormesh
 
 ```python
 class Colormesh():
@@ -11,26 +11,25 @@ class Colormesh():
 
 A struct containing information about a slice colormesh plot
 
-**Attributes**:
+__Attributes__
 
-  -----------
-  field : string
-  The profile task name
-  x_basis, y_basis : strings
-  The dedalus basis names that the profile spans in the x- and y- direction of the plot
-  remove_mean : bool
-  If True, remove the mean value of the profile at each time
-  remove_x_mean : bool
-  If True, remove the mean value over the axis plotted in the x- direction
-  remove_y_mean : bool
-  If True, remove the mean value over the axis plotted in the y- direction
-  cmap  : string
-  The matplotlib colormap to plot the colormesh with
-  pos_def : bool
-  If True, profile is positive definite and colormap should span from max/min to zero.
+- `field (str) `:
+        The profile task name
+- `x_basis, y_basis (strs) `:
+        The dedalus basis names that the profile spans in the x- and y- direction of the plot
+- `remove_mean (bool) `:
+        If True, remove the mean value of the profile at each time
+- `remove_x_mean (bool) `:
+        If True, remove the mean value over the axis plotted in the x- direction
+- `remove_y_mean (bool) `:
+        If True, remove the mean value over the axis plotted in the y- direction
+- `cmap  (str) `:
+        The matplotlib colormap to plot the colormesh with
+- `pos_def (bool) `:
+        If True, profile is positive definite and colormap should span from max/min to zero.
 
 <a name=".plotpal.slices.SlicePlotter"></a>
-### SlicePlotter
+## SlicePlotter
 
 ```python
 class SlicePlotter(SingleFiletypePlotter)
@@ -38,20 +37,20 @@ class SlicePlotter(SingleFiletypePlotter)
 
 A class for plotting colormeshes of 2D slices of dedalus data.
 
-Public Methods:
----------------
-setup_grid
-add_colormesh
-plot_colormeshes
+__Public Methods__
 
-**Attributes**:
+- __init__()
+- setup_grid()
+- add_colormesh()
+- plot_colormeshes()
 
-  -----------
-  colormeshes : list
-  A list of Colormesh objects
+__Attributes__
+
+- `colormeshes (list) `:
+        A list of Colormesh objects
 
 <a name=".plotpal.slices.SlicePlotter.__init__"></a>
-#### \_\_init\_\_
+### \_\_init\_\_
 
 ```python
  | __init__(*args, **kwargs)
@@ -59,13 +58,12 @@ plot_colormeshes
 
 Initializes the slice plotter.
 
-**Arguments**:
+__Arguments__
 
-  -----------
-  *args, **kwargs : Additional keyword arguments for super().__init__()
+- __*args, **kwargs __: Additional keyword arguments for super().__init__()
 
 <a name=".plotpal.slices.SlicePlotter.setup_grid"></a>
-#### setup\_grid
+### setup\_grid
 
 ```python
  | setup_grid(*args, **kwargs)
@@ -74,7 +72,7 @@ Initializes the slice plotter.
 Initialize the plot grid for the colormeshes
 
 <a name=".plotpal.slices.SlicePlotter.add_colormesh"></a>
-#### add\_colormesh
+### add\_colormesh
 
 ```python
  | add_colormesh(*args, **kwargs)
@@ -83,7 +81,7 @@ Initialize the plot grid for the colormeshes
 Add a colormesh to the list of meshes to plot
 
 <a name=".plotpal.slices.SlicePlotter.plot_colormeshes"></a>
-#### plot\_colormeshes
+### plot\_colormeshes
 
 ```python
  | plot_colormeshes(start_fig=1, dpi=200)
@@ -91,16 +89,15 @@ Add a colormesh to the list of meshes to plot
 
 Plot figures of the 2D dedalus data slices at each timestep.
 
-**Arguments**:
+__Arguments__
 
-  ----------
-  start_fig : int
-  The number in the filename for the first write.
-  dpi : int
-  The pixel density of the output image
+- __start_fig (int) __:
+        The number in the filename for the first write.
+- __dpi (int) __:
+        The pixel density of the output image
 
 <a name=".plotpal.slices.MultiRunSlicePlotter"></a>
-### MultiRunSlicePlotter
+## MultiRunSlicePlotter
 
 ```python
 class MultiRunSlicePlotter():
@@ -110,22 +107,22 @@ class MultiRunSlicePlotter():
 Like the SlicePlotter class, but for comparing multiple runs simultaneously in
 a given colormap.
 
-Public Methods:
----------------
-setup_grid
-add_colormesh
-plot_colormeshes
+__Public Methods__
 
-**Attributes**:
+- __init__()
+- setup_grid()
+- add_colormesh()
+- plot_colormeshes()
 
-  -----------
-- `plotters` - list
-  A list of SlicePlotter objects
-  grid : ColorbarPlotGrid
-  A grid for plotting on
+__Attributes__
+
+- `plotters (list) `:
+        A list of SlicePlotter objects
+- `grid (ColorbarPlotGrid) `:
+        A grid for plotting on
 
 <a name=".plotpal.slices.MultiRunSlicePlotter.setup_grid"></a>
-#### setup\_grid
+### setup\_grid
 
 ```python
  | setup_grid(*args, **kwargs)
@@ -134,7 +131,7 @@ plot_colormeshes
 Initialize the plot grid for the colormeshes
 
 <a name=".plotpal.slices.MultiRunSlicePlotter.add_colormesh"></a>
-#### add\_colormesh
+### add\_colormesh
 
 ```python
  | add_colormesh(*args, **kwargs)
@@ -143,7 +140,7 @@ Initialize the plot grid for the colormeshes
 Add a colormesh to the list of meshes to plot
 
 <a name=".plotpal.slices.MultiRunSlicePlotter.plot_colormeshes"></a>
-#### plot\_colormeshes
+### plot\_colormeshes
 
 ```python
  | plot_colormeshes(start_fig=1, dpi=200)
@@ -152,11 +149,10 @@ Add a colormesh to the list of meshes to plot
 Plot figures of the 2D dedalus data slices at each timestep.
 For each field being plotted, plot its data for each simulation run
 
-**Arguments**:
+__Arguments__
 
-  ----------
-  start_fig : int
-  The number in the filename for the first write.
-  dpi : int
-  The pixel density of the output image
+- __start_fig (int) __:
+        The number in the filename for the first write.
+- __dpi (int) __:
+        The pixel density of the output image
 

@@ -2,7 +2,7 @@
 # plotpal.asymmetries
 
 <a name=".plotpal.asymmetries.AsymmetryPlotter"></a>
-### AsymmetryPlotter
+## AsymmetryPlotter
 
 ```python
 class AsymmetryPlotter(SingleFiletypePlotter)
@@ -14,22 +14,22 @@ A class for plotting 1D profiles that help understand asymmetries.
 For each slice, 2 profiles are made: one where a provided "mask" is positive,
 the other where the provided mask is negative.
 
-Example: Produces a profile of Temperature vs. height,
+Example --  Produces a profile of Temperature vs. height, 
 but creates one profile where velocity is positive, and another where it is negative.
 
-Public Methods:
----------------
-calculate_profiles
-plot_profiles
+__Public Methods__
 
-**Attributes**:
+- __init__()
+- calculate_profiles()
+- plot_profiles()
 
-  -----------
-  profs   :   OrderedDict
-  A dictionary of the produced asymmetric profiles and the masks used to make them.
+__Attributes__
+
+- `profs   (OrderedDict) `:
+    A dictionary of the produced asymmetric profiles and the masks used to make them.
 
 <a name=".plotpal.asymmetries.AsymmetryPlotter.__init__"></a>
-#### \_\_init\_\_
+### \_\_init\_\_
 
 ```python
  | __init__(*args, **kwargs)
@@ -37,13 +37,12 @@ plot_profiles
 
 Initializes the PDF plotter.
 
-**Arguments**:
+__Arguments__
 
-  -----------
-  *args, **kwargs : Additional keyword arguments for super().__init__()
+- __*args, **kwargs __: Additional keyword arguments for super().__init__() (see file_reader.py)
 
 <a name=".plotpal.asymmetries.AsymmetryPlotter.calculate_profiles"></a>
-#### calculate\_profiles
+### calculate\_profiles
 
 ```python
  | calculate_profiles(prof_list, mask_list, avg_axis=0, basis='z', **kwargs)
@@ -52,26 +51,25 @@ Initializes the PDF plotter.
 Calculate asymmetry profiles for specified task.
 
 Given a 2D slice to make a profile out of (p), as well as a 2D slice for masking that profile (m), create two profiles:
-1. p where m >= 0
-2. p where m <  0
+    1. p where m >= 0
+    2. p where m <  0
 Then average that 2D slice over the basis that isn't specified
 
-**Arguments**:
+__Arguments__
 
-  ----------
-  prof_list : list
-  The names of the tasks to create profiles of
-  mask_list : list
-  The names of tasks to use as masks
-  avg_axis : int
-  The axis over which to take the average to go from 2D -> 1D profile
-  basis : string
-  The Dedalus basis which the profile varies against
-  **kwargs : dict
-  additional keyword arguments for the self._get_interpolated_slices() function.
+- __prof_list (list) __:
+        The names of the tasks to create profiles of
+- __mask_list (list) __:
+        The names of tasks to use as masks
+- __avg_axis (int) __:
+        The axis over which to take the average to go from 2D -> 1D profile
+- __basis (string) __:
+        The Dedalus basis which the profile varies against
+- __**kwargs (dict) __:
+        additional keyword arguments for the self._get_interpolated_slices() function.
 
 <a name=".plotpal.asymmetries.AsymmetryPlotter.plot_profiles"></a>
-#### plot\_profiles
+### plot\_profiles
 
 ```python
  | plot_profiles(dpi=150, **kwargs)
@@ -79,11 +77,10 @@ Then average that 2D slice over the basis that isn't specified
 
 Plot the asymmetric profiles and save to file
 
-**Arguments**:
+__Arguments__
 
-  ----------
-  dpi : int, optional
-  Pixel density of output image.
-  **kwargs : dict
-  additional keyword arguments for PlotGrid()
+- __dpi (int, optional) __:
+        Pixel density of output image.
+- __**kwargs (dict) __:
+        additional keyword arguments for PlotGrid()
 

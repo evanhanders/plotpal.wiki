@@ -2,7 +2,7 @@
 # plotpal.pdfs
 
 <a name=".plotpal.pdfs.PdfPlotter"></a>
-### PdfPlotter
+## PdfPlotter
 
 ```python
 class PdfPlotter(SingleFiletypePlotter)
@@ -10,25 +10,25 @@ class PdfPlotter(SingleFiletypePlotter)
 
 A class for plotting probability distributions of a dedalus output.
 
-PDF plots are currently implemented for 2D slices and 3D volumes.
+PDF plots are currently implemented for 2D slices and 3D volumes. 
 When one axis is represented by polynomials that exist on an uneven basis (e.g., Chebyshev),
 that basis is evenly interpolated to avoid skewing of the distribution by uneven grid sampling.
 
-Public Methods:
----------------
-calculate_pdfs
-plot_pdfs
+__Public Methods__
 
+- __init__()
+- calculate_pdfs()
+- plot_pdfs()
 
-Additional Attributes:
-----------------------
-pdfs : OrderedDict
-Contains PDF data (x, y, dx)
-pdf_stats : OrderedDict
-Contains scalar stats for the PDFS (mean, stdev, skew, kurtosis)
+__Additional Attributes__
+
+    pdfs (OrderedDict) :
+        Contains PDF data (x, y, dx)
+    pdf_stats (OrderedDict) :
+        Contains scalar stats for the PDFS (mean, stdev, skew, kurtosis)
 
 <a name=".plotpal.pdfs.PdfPlotter.__init__"></a>
-#### \_\_init\_\_
+### \_\_init\_\_
 
 ```python
  | __init__(*args, **kwargs)
@@ -36,13 +36,12 @@ Contains scalar stats for the PDFS (mean, stdev, skew, kurtosis)
 
 Initializes the PDF plotter.
 
-**Arguments**:
+__Arguments__
 
-  -----------
-  *args, **kwargs : Additional keyword arguments for super().__init__()
+- __*args, **kwargs __: Additional keyword arguments for super().__init__()  (see file_reader.py)
 
 <a name=".plotpal.pdfs.PdfPlotter.calculate_pdfs"></a>
-#### calculate\_pdfs
+### calculate\_pdfs
 
 ```python
  | calculate_pdfs(pdf_list, bins=100, threeD=False, **kwargs)
@@ -50,17 +49,16 @@ Initializes the PDF plotter.
 
 Calculate probability distribution functions of the specified tasks.
 
-**Arguments**:
+__Arguments__
 
-  ----------
-  pdf_list : list
-  The names of the tasks to create PDFs of
-  bins : int, optional
-  The number of bins the PDF should have
-  **kwargs : additional keyword arguments for the self._get_interpolated_slices() function.
+- __pdf_list (list) __:
+        The names of the tasks to create PDFs of
+- __bins (int, optional) __:
+        The number of bins the PDF should have
+- __**kwargs __: additional keyword arguments for the self._get_interpolated_slices() function.
 
 <a name=".plotpal.pdfs.PdfPlotter.plot_pdfs"></a>
-#### plot\_pdfs
+### plot\_pdfs
 
 ```python
  | plot_pdfs(dpi=150, **kwargs)
@@ -68,10 +66,9 @@ Calculate probability distribution functions of the specified tasks.
 
 Plot the probability distribution functions and save them to file.
 
-**Arguments**:
+__Arguments__
 
-  ----------
-  dpi : int, optional
-  Pixel density of output image.
-  **kwargs : additional keyword arguments for PlotGrid()
+- __dpi (int, optional) __:
+        Pixel density of output image.
+- __**kwargs __: additional keyword arguments for PlotGrid()
 
